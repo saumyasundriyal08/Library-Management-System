@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Update Membership</h2>
+<form method="post">
+  <label>Membership ID:</label>
+  <input type="text" name="member_id" required><br>
+
+  <label>Action:</label>
+  <select name="action">
+    <option value="extend" selected>Extend (6 months)</option>
+    <option value="cancel">Cancel</option>
+  </select><br>
+
+  <button type="submit">Update</button>
+</form>
+{% endblock %}

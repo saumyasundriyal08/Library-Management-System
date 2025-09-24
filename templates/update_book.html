@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Update Book</h2>
+<form method="post">
+  <label>Book ID:</label>
+  <input type="text" name="book_id" required><br>
+
+  <label>Category:</label>
+  <select name="category">
+    <option value="Book" selected>Book</option>
+    <option value="Movie">Movie</option>
+  </select><br>
+
+  <label>Title:</label>
+  <input type="text" name="title" required><br>
+
+  <label>Author:</label>
+  <input type="text" name="author" required><br>
+
+  <button type="submit">Update</button>
+</form>
+{% endblock %}

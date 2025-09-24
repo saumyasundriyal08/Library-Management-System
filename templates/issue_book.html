@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Issue Book</h2>
+<form method="post">
+    <label>Current Date:</label>
+    <input type="text" value="{{ current_date }}" disabled><br>
+
+    <label>Book ID:</label>
+    <input type="text" name="book_id" required><br>
+
+    <label>Member ID:</label>
+    <input type="text" name="member_id" required><br>
+
+    <label>Issue Date:</label>
+    <input type="text" name="issue_date" value="{{ current_date }}" readonly><br>
+
+    <label>Return Date (default 15 days):</label>
+    <input type="text" name="return_date" value="{{ return_date }}" readonly><br>
+
+    <label>Remarks:</label>
+    <input type="text" name="remarks"><br>
+
+    <button type="submit">Issue</button>
+</form>
+{% endblock %}

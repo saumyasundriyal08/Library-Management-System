@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pay Fine</h2>
+<form method="post">
+  <p>Fine (if any) is auto-calculated.</p>
+  <label><input type="checkbox" name="paid" value="yes"> Fine Paid</label><br>
+  <label>Remarks:</label>
+  <input type="text" name="remarks"><br>
+  <button type="submit">Confirm</button>
+</form>
+{% endblock %}

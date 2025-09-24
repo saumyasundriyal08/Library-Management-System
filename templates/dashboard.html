@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block nav_location %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Dashboard</h2>
+    <p>Welcome to the Library Management System. Please select a module to continue.</p>
+    
+    <div class="dashboard-modules">
+        <!-- Common modules for all users -->
+        <a href="{{ url_for('books_search') }}" class="module-card">
+            <i class="fas fa-search"></i>
+            <h3>Search Books</h3>
+            <p>Find books in the library</p>
+        </a>
+        
+        <a href="{{ url_for('issue_book') }}" class="module-card">
+            <i class="fas fa-arrow-right"></i>
+            <h3>Issue Book</h3>
+            <p>Issue books to members</p>
+        </a>
+        
+        <a href="{{ url_for('return_book') }}" class="module-card">
+            <i class="fas fa-arrow-left"></i>
+            <h3>Return Book</h3>
+            <p>Process book returns</p>
+        </a>
+        
+        <a href="{{ url_for('transactions') }}" class="module-card">
+            <i class="fas fa-exchange-alt"></i>
+            <h3>Transactions</h3>
+            <p>View transaction history</p>
+        </a>
+        
+        <a href="{{ url_for('reports') }}" class="module-card">
+            <i class="fas fa-chart-bar"></i>
+            <h3>Reports</h3>
+            <p>Generate system reports</p>
+        </a>
+        
+        {% if session.role == 'admin' %}
+        <!-- Admin-only modules -->
+        <a href="{{ url_for('maintenance') }}" class="module-card">
+            <i class="fas fa-tools"></i>
+            <h3>Maintenance</h3>
+            <p>System maintenance tasks</p>
+        </a>
+        
+        <a href="{{ url_for('user_mgmt') }}" class="module-card">
+            <i class="fas fa-users"></i>
+            <h3>User Management</h3>
+            <p>Manage system users</p>
+        </a>
+        
+        <a href="{{ url_for('add_book') }}" class="module-card">
+            <i class="fas fa-book"></i>
+            <h3>Add Book</h3>
+            <p>Add new books to library</p>
+        </a>
+        
+        <a href="{{ url_for('update_book') }}" class="module-card">
+            <i class="fas fa-edit"></i>
+            <h3>Update Book</h3>
+            <p>Update existing books</p>
+        </a>
+        
+        <a href="{{ url_for('add_member') }}" class="module-card">
+            <i class="fas fa-user-plus"></i>
+            <h3>Add Member</h3>
+            <p>Register new members</p>
+        </a>
+        
+        <a href="{{ url_for('update_member') }}" class="module-card">
+            <i class="fas fa-user-edit"></i>
+            <h3>Update Member</h3>
+            <p>Update member information</p>
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

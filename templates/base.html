@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="{{ url_for('static', filename='validation.js') }}"></script>
+</head>
+<body>
+    <header>
+        <h1>Library Management System</h1>
+        {% if session.user %}
+        <div class="user-info">
+            Welcome, {{ session.user }} ({{ session.role }})
+            <a href="{{ url_for('logout') }}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+        {% endif %}
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for message in messages %}
+            <div class="flash-message">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    
+    <nav class="main-nav">
+      <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="{{ url_for('books_search') }}"><i class="fas fa-search"></i> Search Books</a>
+      <a href="{{ url_for('transactions') }}"><i class="fas fa-exchange-alt"></i> Transactions</a>
+      <a href="{{ url_for('reports') }}"><i class="fas fa-chart-bar"></i> Reports</a>
+      
+      {% if session.role == 'admin' %}
+      <a href="{{ url_for('maintenance') }}"><i class="fas fa-tools"></i> Maintenance</a>
+      <a href="{{ url_for('user_mgmt') }}"><i class="fas fa-users"></i> User Management</a>
+      <a href="{{ url_for('add_book') }}"><i class="fas fa-book"></i> Add Book</a>
+      <a href="{{ url_for('update_book') }}"><i class="fas fa-edit"></i> Update Book</a>
+      <a href="{{ url_for('add_member') }}"><i class="fas fa-user-plus"></i> Add Member</a>
+      <a href="{{ url_for('update_member') }}"><i class="fas fa-user-edit"></i> Update Member</a>
+      {% endif %}
+      
+      <a href="{{ url_for('issue_book') }}"><i class="fas fa-arrow-right"></i> Issue Book</a>
+      <a href="{{ url_for('return_book') }}"><i class="fas fa-arrow-left"></i> Return Book</a>
+    </nav>
+    
+    <div class="navigation-chart">
+        <small>Navigation Chart: Home > {% block nav_location %}Current Page{% endblock %}</small>
+    </div>
+    
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Library Management System by Saumya Sundriyal</p>
+    </footer>
+</body>
+</html>
